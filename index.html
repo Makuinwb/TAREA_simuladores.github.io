@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simuladores Matemáticos Interactivos</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__tag">Desafío Técnico</div>
+      <h1 class="header__title">Simuladores<br /><em>Matemáticos</em></h1>
+      <p class="header__subtitle">
+        Plataforma interactiva de cálculo científico · HTML5 · CSS3 · JavaScript
+      </p>
+    </div>
+    <!-- decoración geométrica -->
+    <div class="header__deco" aria-hidden="true">
+      <div class="deco-circle deco-circle--1"></div>
+      <div class="deco-circle deco-circle--2"></div>
+      <div class="deco-circle deco-circle--3"></div>
+    </div>
+  </header>
+
+  <!-- ══════════════ MAIN ══════════════ -->
+  <main class="main">
+    <div class="simulators-grid">
+
+      <!-- ══ EJERCICIO 1: TRANSFERENCIA DE CALOR ══ -->
+      <section class="card card--heat" id="simulador-calor">
+
+        <div class="card__number" aria-hidden="true">01</div>
+
+        <div class="card__header">
+          <div class="card__icon">🌡️</div>
+          <div class="card__titles">
+            <span class="card__category">Física Térmica</span>
+            <h2 class="card__title">Transferencia de Calor</h2>
+            <p class="card__subtitle">Ley de Enfriamiento de Newton</p>
+          </div>
+        </div>
+
+        <div class="formula">
+          <p class="formula__label">Ecuación</p>
+          <p class="formula__expr">
+            T &nbsp;=&nbsp; T<sub>s</sub> &nbsp;+&nbsp; (T<sub>0</sub> &minus; T<sub>s</sub>) &middot; e<sup>&minus;k&middot;t</sup>
+          </p>
+        </div>
+
+        <form class="form" id="form-calor" novalidate>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label class="form__label" for="T0">Temperatura Inicial (T₀)</label>
+              <div class="form__control">
+                <input
+                  class="form__input"
+                  type="number"
+                  id="T0"
+                  name="T0"
+                  placeholder="ej. 120"
+                  step="any"
+                  required
+                  aria-describedby="T0-hint"
+                />
+                <span class="form__unit">°F</span>
+              </div>
+              <span class="form__hint" id="T0-hint">Temperatura del objeto al inicio</span>
+            </div>
+
+            <div class="form__group">
+              <label class="form__label" for="Ts">Temperatura del Entorno (T<sub>s</sub>)</label>
+              <div class="form__control">
+                <input
+                  class="form__input"
+                  type="number"
+                  id="Ts"
+                  name="Ts"
+                  placeholder="ej. 38"
+                  step="any"
+                  required
+                  aria-describedby="Ts-hint"
+                />
+                <span class="form__unit">°F</span>
+              </div>
+              <span class="form__hint" id="Ts-hint">Temperatura constante del ambiente</span>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label class="form__label" for="k">Constante de Enfriamiento (k)</label>
+              <div class="form__control">
+                <input
+                  class="form__input"
+                  type="number"
+                  id="k"
+                  name="k"
+                  placeholder="ej. 0.45"
+                  step="any"
+                  min="0"
+                  required
+                  aria-describedby="k-hint"
+                />
+                <span class="form__unit">cte</span>
+              </div>
+              <span class="form__hint" id="k-hint">Valor positivo de la constante</span>
+            </div>
+
+            <div class="form__group">
+              <label class="form__label" for="t">Tiempo Transcurrido (t)</label>
+              <div class="form__control">
+                <input
+                  class="form__input"
+                  type="number"
+                  id="t"
+                  name="t"
+                  placeholder="ej. 3"
+                  step="any"
+                  min="0"
+                  required
+                  aria-describedby="t-hint"
+                />
+                <span class="form__unit">hrs</span>
+              </div>
+              <span class="form__hint" id="t-hint">Tiempo en horas</span>
+            </div>
+          </div>
+
+          <button class="btn btn--heat" type="button" onclick="calcularCalor()">
+            Calcular Temperatura Final
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+
+        </form>
+
+        <div class="result" id="result-calor" role="region" aria-live="polite" aria-label="Resultado de temperatura">
+          <p class="result__empty">El resultado aparecerá aquí tras el cálculo</p>
+        </div>
+
+      </section>
+      <!-- /EJERCICIO 1 -->
+
+      <!-- ══ EJERCICIO 2: COMBINACIONES ══ -->
+      <section class="card card--combo" id="simulador-combinaciones">
+
+        <div class="card__number" aria-hidden="true">02</div>
+
+        <div class="card__header">
+          <div class="card__icon">🎱</div>
+          <div class="card__titles">
+            <span class="card__category">Probabilidad Combinatoria</span>
+            <h2 class="card__title">Calculador de Combinaciones</h2>
+            <p class="card__subtitle">Caso Sorteo — Dos Grupos Independientes</p>
+          </div>
+        </div>
+
+        <div class="formula">
+          <p class="formula__label">Ecuación</p>
+          <p class="formula__expr">
+            C(n,r) &nbsp;=&nbsp; n! &nbsp;&frasl;&nbsp; (r! &middot; (n &minus; r)!)
+          </p>
+        </div>
+
+        <form class="form" id="form-combo" novalidate>
+
+          <!-- Grupo 1 -->
+          <fieldset class="form__fieldset">
+            <legend class="form__legend">Grupo 1 &mdash; C(n₁, r₁)</legend>
+            <div class="form__row">
+              <div class="form__group">
+                <label class="form__label" for="n1">Total de Objetos (n₁)</label>
+                <div class="form__control">
+                  <input
+                    class="form__input"
+                    type="number"
+                    id="n1"
+                    name="n1"
+                    value="59"
+                    min="0"
+                    step="1"
+                    required
+                    aria-describedby="n1-hint"
+                  />
+                  <span class="form__unit">n</span>
+                </div>
+                <span class="form__hint" id="n1-hint">Total de números disponibles</span>
+              </div>
+
+              <div class="form__group">
+                <label class="form__label" for="r1">Objetos Elegidos (r₁)</label>
+                <div class="form__control">
+                  <input
+                    class="form__input"
+                    type="number"
+                    id="r1"
+                    name="r1"
+                    value="5"
+                    min="0"
+                    step="1"
+                    required
+                    aria-describedby="r1-hint"
+                  />
+                  <span class="form__unit">r</span>
+                </div>
+                <span class="form__hint" id="r1-hint">Debe ser ≤ n₁</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Grupo 2 -->
+          <fieldset class="form__fieldset">
+            <legend class="form__legend">Grupo 2 &mdash; C(n₂, r₂)</legend>
+            <div class="form__row">
+              <div class="form__group">
+                <label class="form__label" for="n2">Total de Objetos (n₂)</label>
+                <div class="form__control">
+                  <input
+                    class="form__input"
+                    type="number"
+                    id="n2"
+                    name="n2"
+                    value="35"
+                    min="0"
+                    step="1"
+                    required
+                    aria-describedby="n2-hint"
+                  />
+                  <span class="form__unit">n</span>
+                </div>
+                <span class="form__hint" id="n2-hint">Total de números disponibles</span>
+              </div>
+
+              <div class="form__group">
+                <label class="form__label" for="r2">Objetos Elegidos (r₂)</label>
+                <div class="form__control">
+                  <input
+                    class="form__input"
+                    type="number"
+                    id="r2"
+                    name="r2"
+                    value="1"
+                    min="0"
+                    step="1"
+                    required
+                    aria-describedby="r2-hint"
+                  />
+                  <span class="form__unit">r</span>
+                </div>
+                <span class="form__hint" id="r2-hint">Debe ser ≤ n₂</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <button class="btn btn--combo" type="button" onclick="calcularCombinaciones()">
+            Calcular Combinaciones Totales
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+
+        </form>
+
+        <div class="result" id="result-combo" role="region" aria-live="polite" aria-label="Resultado de combinaciones">
+          <p class="result__empty">El resultado aparecerá aquí tras el cálculo</p>
+        </div>
+
+      </section>
+      <!-- /EJERCICIO 2 -->
+
+    </div>
+  </main>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="footer">
+    <p>Simuladores Matemáticos &middot; Desarrollado con <strong>HTML5</strong>, <strong>CSS3</strong> y <strong>JavaScript</strong></p>
+    <p class="footer__tech">document.getElementById &middot; Math.exp &middot; Math.round &middot; factorial iterativo</p>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>
